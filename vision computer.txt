@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vision Computer</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #8D93F2; /* soft warm light grey */
+      color: #2c2c2c; /* deep charcoal */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+    .marathi-font {
+      font-family: 'AMSCalligraphy1';
+  src: url('AMSCalligraphy1-Regular.ttf') format('truetype');
+    }
+    .hero-title {
+      color: #white; /* deep charcoal */
+font-family: 'Papyrus';
+    }
+    .hero-subtitle {
+      color: #4a4a4a; /* medium charcoal */
+    }
+    .course-card {
+      background-color: #2e3a59; /* dark slate blue */
+      color: #e6e8ea; /* off-white */
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(46, 58, 89, 0.3);
+    }
+    .course-card:hover {
+      background-color: #42506d; /* lighter slate blue */
+      box-shadow: 0 6px 16px rgba(66, 80, 109, 0.5);
+    }
+    .slide-toggle {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      color: #b0b4bc; /* soft grey for details */
+      font-weight: 500;
+    }
+    .slide-toggle.open {
+      max-height: 300px;
+      padding-top: 10px;
+    }
+    .contact-section {
+      background: #1b254b; /* rich navy */
+      color: #d0d4db; /* light grey */
+      padding: 3rem 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .glow-button {
+      animation: pulseGlow 1.5s infinite;
+      background-color: #0d9488; /* teal */
+      transition: background-color 0.3s ease;
+    }
+    .glow-button:hover {
+      background-color: #14b8a6; /* bright teal */
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(13,148,136,0.7); }
+      50% { box-shadow: 0 0 24px rgba(20,184,166,1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="py-8 px-4 text-center max-w-6xl mx-auto" data-aos="fade-down">
+    <div class="flex justify-between items-center mb-4">
+      <!-- Example logos with absolute URL, replace with your local files -->
+      <img src="<img src="https://upload.wikimedia.org/wikipedia/en/2/20/MKCL_Logo.png" alt="MKCL Logo" class="h-16 w-auto" data-aos="fade-right"/>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/KLiC_logo.png" alt="KLiC Logo" class="h-16 w-auto" data-aos="fade-left"/>
+    </div>
+    <div class="py-10 max-w-4xl mx-auto">
+      <h1 class="text-6xl font-extrabold hero-title marathi-font">Vision Computer</h1>
+      <p class="mt-2 text-lg marathi-font hero-subtitle">MSCIT ने केली किमया दाखवली मला</p>
+      <p class="text-2xl font-semibold marathi-font hero-subtitle">Ai ची नवी दुनिया</p>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="max-w-6xl mx-auto py-12 px-4 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div onclick="toggleCourse('msc')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">📘 MSCIT</h3>
+      <div id="msc" class="slide-toggle">
+        <p>Duration: 2 months | Microsoft Office (Word, Excel, PowerPoint, Outlook)</p>
+        <p>Fees: ₹5000 / ₹5200</p>
+      </div>
+    </div>
+
+    <div onclick="toggleCourse('tally')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">💼 Tally</h3>
+      <div id="tally" class="slide-toggle">
+        <p>Duration: 3 months | GST, Payroll, TDS</p>
+        <p>Fees: ₹6500</p>
+      </div>
+    </div>
+
+    <div onclick="toggleCourse('excel')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">📊 Advanced Excel</h3>
+      <div id="excel" class="slide-toggle">
+        <p>Duration: 3 months (120hrs) | Data Management, Data Analysis</p>
+        <p>Fees: ₹6000</p>
+      </div>
+    </div>
+
+    <div onclick="toggleCourse('c')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">💻 C Programming</h3>
+      <div id="c" class="slide-toggle">
+        <p>Duration: 3 months (120hrs) | Syntax, Control Structures, Functions, Pointers</p>
+        <p>Fees: ₹6000</p>
+      </div>
+    </div>
+
+    <div onclick="toggleCourse('cpp')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">⚙️ C++ Programming</h3>
+      <div id="cpp" class="slide-toggle">
+        <p>Duration: 3 months (120hrs) | OOP Concepts, Advanced Features</p>
+        <p>Fees: ₹6000</p>
+      </div>
+    </div>
+
+    <div onclick="toggleCourse('html')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">🌐 HTML & CSS</h3>
+      <div id="html" class="slide-toggle">
+        <p>Duration: 3 months (120hrs) | Web Development, HTML, CSS</p>
+        <p>Fees: ₹6000</p>
+      </div>
+    </div>
+
+    <div onclick="toggleCourse('java')" class="course-card" data-aos="zoom-in">
+      <h3 class="text-xl font-bold">☕ Java</h3>
+      <div id="java" class="slide-toggle">
+        <p>Duration: 3 months (120hrs) | Syntax, OOP, IDEs, Application Development</p>
+        <p>Fees: ₹6000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+    <p>📞 Phone:8668346747</p>
+    <p>📧 Email: 16210267@mkcl.org</p>
+    <p>🏫 Address: Behind Bhagat Singh High School, Ranjangaon, Waluj MIDC, Tq. Gangapur, Dist. Chh. Sambhajinagar, Maharashtra</p>
+  </section>
+
+  <!-- Floating Contact Us Button -->
+  <a href="https://wa.me/919284399104" target="_blank" class="fixed bottom-4 right-4 glow-button text-white font-semibold py-3 px-6 rounded-lg text-lg shadow-lg z-50">📩 Contact Us</a>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+    function toggleCourse(id) {
+      document.querySelectorAll('.slide-toggle').forEach(el => {
+        if (el.id !== id) el.classList.remove('open');
+      });
+      document.getElementById(id).classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
